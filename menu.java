@@ -8,7 +8,7 @@ public class menu {
     System.out.print("Enter the number of food options you want to input: ");
     int size = scan.nextInt();
 
-    String food[] = new String[size];
+    String food[] = new String[(int)size];
     
 
     do {
@@ -21,11 +21,12 @@ public class menu {
       System.out.println("5. Exit");
       System.out.print("Please enter your choice: ");
       int choice = scan.nextInt();
+      scan.nextLine(); // Consume newline
 
       if (choice == 1) {
         for (int i = 0; i < size; i++) {
           System.out.print("Enter food option " + (i + 1) + ": ");
-          food[i] = scan.nextLine();
+          food[i] = scan.next();
         }
         
       } else if (choice == 2) {
@@ -46,7 +47,6 @@ public class menu {
 
       } else if (choice == 4) {
         System.out.print("Enter the name of the food option to search: ");
-        scan.nextLine();
         String name = scan.nextLine();
 
         boolean found = false;
@@ -69,7 +69,6 @@ public class menu {
       }
       } catch (InputMismatchException invalid) {
         System.out.println("Invalid input. Please enter a number between 1 and 3.");
-        scan.next(); 
         continue;
       }
 
