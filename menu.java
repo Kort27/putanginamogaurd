@@ -25,14 +25,13 @@ public class menu {
       if (choice == 1) {
         for (int i = 0; i < size; i++) {
           System.out.print("Enter food option " + (i + 1) + ": ");
-          scan.nextLine(); 
           food[i] = scan.nextLine();
         }
         
       } else if (choice == 2) {
         System.out.println("Food Options:");
         for (int i = 0; i < size; i++) {
-          System.out.println((i + 1) + ". " + food[i]);
+          System.out.println("Food " + (i + 1) + ": " + food[i]);
         }
 
       } else if (choice == 3) {
@@ -54,7 +53,7 @@ public class menu {
         
         for (int i = 0; i < size; i++) {
           if (food[i].equalsIgnoreCase(name)) {
-            System.out.println("Food option found: " + food[i]);
+            System.out.println("Food option found: " + food[i] + " at index " + (i + 1));
             found = true;
             break;
           }
